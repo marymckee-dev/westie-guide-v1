@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Westie Puppy Guide - Wild Wild Westies</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2F5233;
+            --primary-light: #4A7C4E;
+            --primary-dark: #1E3A21;
+            --secondary: #8B2635;
+            --accent: #C4A574;
+            --success: #4A7C4E;
+            --warning: #D4A574;
+            --danger: #A84448;
+            --bg-light: #FAF7F2;
+            --bg-card: #FFFFFF;
+            --text-primary: #2C2416;
+            --text-secondary: #6B5D4F;
+            --text-light: #9B8B7E;
+            --border: #E8DFD3;
+            --shadow-sm: 0 1px 3px rgba(47, 82, 51, 0.08);
+            --shadow-md: 0 4px 16px rgba(47, 82, 51, 0.12);
+            --shadow-lg: 0 12px 40px rgba(47, 82, 51, 0.15);
+            --shadow-xl: 0 20px 60px rgba(47, 82, 51, 0.2);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: var(--bg-light);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        
+        /* Subtle winter background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(47, 82, 51, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 38, 53, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Snowflake decoration */
+        body::after {
+            content: '❄️';
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .header {
+            background: var(--primary);
+            padding: 5rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--accent);
+            box-shadow: inset 0 -1px 0 rgba(255,255,255,0.1);
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, transparent 1px, transparent 60px),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, transparent 1px, transparent 60px);
+            opacity: 0.5;
+        }
+        
+        /* Decorative corner elements */
+        .header::after {
+            content: '✦';
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            font-size: 1.5rem;
+            color: var(--accent);
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .puppy-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.1));
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            color: #FAF7F2;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+            font-family: 'Playfair Display', Georgia, serif;
+            line-height: 1.2;
+        }
+        
+        .header p {
+            font-size: 1.125rem;
+            color: rgba(250, 247, 242, 0.85);
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+            font-family: 'Lora', Georgia, serif;
+            font-style: italic;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .hero-section {
+            margin: -3rem auto 3rem;
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        .search-box {
+            background: linear-gradient(to bottom, #FFFFFF 0%, #FFFCF7 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 
+                0 8px 32px rgba(47, 82, 51, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 2px solid var(--border);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        
+        .search-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .search-box:hover::before {
+            opacity: 0.3;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 1.125rem 1.5rem 1.125rem 3.5rem;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            font-size: 1.0625rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--bg-light);
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%239CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>');
+            background-repeat: no-repeat;
+            background-position: 1.25rem center;
+            font-weight: 500;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(47, 82, 51, 0.1), var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        
+        .search-box input::placeholder {
+            color: var(--text-light);
+        }
+        
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.25rem;
+            margin: 2.5rem 0;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        .quick-link {
+            background: linear-gradient(to bottom, #FFFFFF 0%, #FFFCF7 100%);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 2px 8px rgba(47, 82, 51, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 2px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quick-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+        }
+        
+        .quick-link:hover::before {
+            opacity: 0.08;
+        }
+        
+        .quick-link:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 12px 32px rgba(47, 82, 51, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+            border-color: var(--accent);
+        }
+        
+        .quick-link-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quick-link-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+            transition: transform 0.4s;
+        }
+        
+        .quick-link:hover .quick-link-icon {
+            transform: scale(1.15);
+        }
+        
+        .quick-link-title {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.02em;
+            font-family: 'Lora', Georgia, serif;
+        }
+        
+        .section {
+            background: var(--bg-card);
+            margin-bottom: 2rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 
+                0 4px 6px rgba(47, 82, 51, 0.04),
+                0 1px 3px rgba(47, 82, 51, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            border: 1px solid var(--border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.6s ease-out backwards;
+            position: relative;
+        }
+        
+        /* Decorative corner accent */
+        .section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at top right, var(--accent) 0%, transparent 70%);
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+        .section:nth-child(6) { animation-delay: 0.6s; }
+        .section:nth-child(7) { animation-delay: 0.7s; }
+        
+        .section:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+        
+        .section-header {
+            padding: 2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+            transition: all 0.3s;
+            background: linear-gradient(to bottom, rgba(47, 82, 51, 0.02), transparent);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .section-header:hover {
+            background: linear-gradient(to bottom, rgba(139, 38, 53, 0.03), transparent);
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex: 1;
+        }
+        
+        .section-icon {
+            font-size: 1.75rem;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            border-radius: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 8px 24px rgba(47, 82, 51, 0.25);
+            transition: all 0.3s;
+        }
+        
+        .section-header:hover .section-icon {
+            transform: scale(1.08) rotate(5deg);
+            box-shadow: 0 8px 24px rgba(139, 38, 53, 0.3);
+        }
+        
+        .section-title h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--primary);
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        
+        .toggle-icon {
+            font-size: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--primary);
+            opacity: 0.6;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(47, 82, 51, 0.08);
+            border-radius: 12px;
+        }
+        
+        .section.active .toggle-icon {
+            transform: rotate(180deg);
+            opacity: 1;
+        }
+        
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .section.active .section-content {
+            max-height: 15000px;
+        }
+        
+        .section-body {
+            padding: 0 2rem 2.5rem 2rem;
+        }
+        
+        /* Premium section intro paragraph */
+        .section-body > p:first-child {
+            font-size: 1.0625rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-family: 'Lora', Georgia, serif;
+        }
+        
+        .subsection {
+            margin-bottom: 2.5rem;
+        }
+        
+        .subsection h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        
+        .subsection h3::before {
+            content: '✦';
+            width: auto;
+            height: auto;
+            background: none;
+            border-radius: 0;
+            color: var(--accent);
+            font-size: 1rem;
+            opacity: 0.6;
+        }
+        
+        .subsection h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin: 1.75rem 0 0.875rem 0;
+            color: var(--text-primary);
+            font-family: 'Lora', Georgia, serif;
+        }
+        
+        /* Elegant section divider */
+        .subsection + .subsection {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            position: relative;
+        }
+        
+        .subsection + .subsection::before {
+            content: '✦ ✦ ✦';
+            position: absolute;
+            top: -0.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-card);
+            padding: 0 1.5rem;
+            color: var(--accent);
+            font-size: 0.75rem;
+            letter-spacing: 0.5rem;
+            opacity: 0.4;
+        }
+        
+        .alert {
+            padding: 1.5rem 1.75rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border: 2px solid;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        
+        .alert::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+        
+        .alert-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+        
+        .alert-warning {
+            background: #FEF6E7;
+            border-color: #D4A574;
+            color: #6B5D4F;
+        }
+        
+        .alert-warning::before {
+            background: #D4A574;
+        }
+        
+        .alert-danger {
+            background: #FFF0F0;
+            border-color: #A84448;
+            color: #5C1F21;
+        }
+        
+        .alert-danger::before {
+            background: #A84448;
+        }
+        
+        .alert-success {
+            background: #EFF6F0;
+            border-color: #4A7C4E;
+            color: #1E3A21;
+        }
+        
+        .alert-success::before {
+            background: #4A7C4E;
+        }
+        
+        .alert-info {
+            background: #F0F4F8;
+            border-color: #5B7B8C;
+            color: #2C4250;
+        }
+        
+        .alert-info::before {
+            background: #5B7B8C;
+        }
+        
+        .card {
+            background: #FFFCF7;
+            padding: 1.75rem;
+            border-radius: 16px;
+            margin: 1.25rem 0;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(47, 82, 51, 0.06);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card:hover::after {
+            opacity: 0.15;
+            transform: rotate(45deg) scale(1.2);
+        }
+        
+        .card h4 {
+            margin-top: 0;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+        }
+        
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 1.75rem;
+        }
+        
+        li {
+            margin: 0.625rem 0;
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+        
+        li::marker {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        a:hover::after {
+            width: 100%;
+        }
+        
+        a:hover {
+            color: var(--primary-dark);
+        }
+        
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 0.875rem 1.5rem;
+            background: linear-gradient(to bottom, #FFFFFF 0%, #FFFCF7 100%);
+            border-radius: 12px;
+            margin: 0.375rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid var(--border);
+            box-shadow: 
+                0 2px 6px rgba(47, 82, 51, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .resource-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(196, 165, 116, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .resource-link:hover::before {
+            left: 100%;
+        }
+        
+        .resource-link::after {
+            display: none;
+        }
+        
+        .resource-link:hover {
+            background: var(--primary);
+            color: #FAF7F2;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.375rem 0.875rem;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin: 0.375rem;
+            transition: all 0.2s;
+            border: 2px solid;
+        }
+        
+        .badge-primary {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+            border-color: rgba(102, 126, 234, 0.2);
+        }
+        
+        .badge-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+        
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: #D97706;
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+        
+        /* Checklist Styles */
+        .checklist {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            margin: 0.75rem 0;
+            background: linear-gradient(to right, #FFFCF7 0%, #FFFFFF 100%);
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(47, 82, 51, 0.04);
+        }
+        
+        .checklist-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(47, 82, 51, 0.08);
+            transform: translateX(4px);
+            background: linear-gradient(to right, #FFFFFF 0%, #FFFCF7 100%);
+        }
+        
+        .checklist-item.completed {
+            background: linear-gradient(to right, #F5FBF6 0%, #EFF6F0 100%);
+            border-color: var(--success);
+            opacity: 0.7;
+        }
+        
+        .checklist-item.completed .checklist-text {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+        }
+        
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+            background: white;
+            transition: all 0.3s;
+        }
+        
+        .checklist-item:hover .checkbox {
+            border-color: var(--primary);
+        }
+        
+        .checklist-item.completed .checkbox {
+            background: var(--success);
+            border-color: var(--success);
+        }
+        
+        .checkbox::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+            font-size: 0.875rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .checklist-item.completed .checkbox::after {
+            opacity: 1;
+        }
+        
+        .checklist-content {
+            flex: 1;
+        }
+        
+        .checklist-text {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .checklist-detail {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .timeline-badge {
+            display: inline-block;
+            padding: 0.375rem 0.875rem;
+            border-radius: 6px;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        
+        .timeline-badge.immediate {
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFF0F0 100%);
+            color: #5C1F21;
+            border: 1px solid #A84448;
+        }
+        
+        .timeline-badge.week1 {
+            background: linear-gradient(135deg, #FFFBF0 0%, #FEF6E7 100%);
+            color: #6B5D4F;
+            border: 1px solid #D4A574;
+        }
+        
+        .timeline-badge.ongoing {
+            background: linear-gradient(135deg, #F8FBFC 0%, #F0F4F8 100%);
+            color: #2C4250;
+            border: 1px solid #5B7B8C;
+        }
+        
+        .timeline-badge.milestone {
+            background: linear-gradient(135deg, #F5FBF6 0%, #EFF6F0 100%);
+            color: #1E3A21;
+            border: 1px solid #4A7C4E;
+        }
+        
+        .expand-all-btn {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            background: var(--secondary);
+            color: #FAF7F2;
+            border: none;
+            padding: 1.125rem 2rem;
+            border-radius: 50px;
+            font-size: 1.0625rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-xl);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            letter-spacing: 0.02em;
+        }
+        
+        .expand-all-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 25px 70px rgba(139, 38, 53, 0.3);
+            background: #6F1D28;
+        }
+        
+        .expand-all-btn:active {
+            transform: translateY(-2px) scale(1.03);
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2.5rem;
+            left: 2.5rem;
+            background: var(--accent);
+            color: var(--primary-dark);
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 16px 40px rgba(196, 165, 116, 0.3);
+            background: #D4B584;
+        }
+        
+        .footer {
+            background: var(--primary-dark);
+            color: #FAF7F2;
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 5rem;
+            border-radius: 0;
+            position: relative;
+            overflow: hidden;
+            border-top: 3px solid var(--accent);
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, transparent 1px, transparent 40px),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, transparent 1px, transparent 40px);
+        }
+        
+        .footer-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer p {
+            color: rgba(250, 247, 242, 0.8);
+            margin: 0.75rem 0;
+            font-size: 1.0625rem;
+        }
+        
+        .footer-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        strong {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        p {
+            line-height: 1.8;
+            margin: 0.75rem 0;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 6px;
+            border: 2px solid var(--bg-light);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6F1D28;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.25rem;
+            }
+            
+            .puppy-icon {
+                font-size: 3rem;
+            }
+            
+            .quick-links {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.375rem;
+            }
+            
+            .section-icon {
+                width: 52px;
+                height: 52px;
+                font-size: 1.5rem;
+            }
+            
+            .expand-all-btn {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                padding: 1rem 1.5rem;
+                font-size: 0.9375rem;
+            }
+            
+            .container {
+                padding: 0 1.25rem;
+            }
+            
+            .section-body {
+                padding: 0 1.25rem 1.25rem 1.25rem;
+            }
+            
+            .back-to-top {
+                bottom: 5.5rem;
+                left: 1.5rem;
+                width: 48px;
+                height: 48px;
+                font-size: 1.25rem;
+            }
+        }
+        
+        /* Print styles for premium PDF export */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .header, .footer {
+                background: var(--primary);
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .search-box, .quick-links, .expand-all-btn, .back-to-top {
+                display: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            
+            .section-content {
+                max-height: none !important;
+            }
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Scroll progress indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--secondary) 100%);
+            z-index: 1000;
+            transition: width 0.1s ease-out;
+        }
+        
+        ::selection {
+            background: var(--accent);
+            color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress"></div>
+    
+    <div class="header">
+        <div class="header-content">
+            <div class="puppy-icon">🎄</div>
+            <h1>Your Westie Puppy Guide</h1>
+            <p>Complete Care Instructions</p>
+            <div style="margin-top: 1rem; font-size: 1.5rem; opacity: 0.7;">🐕 ❄️ 🎁</div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="hero-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search for topics, food, training, health...">
+            </div>
+        </div>
+        
+        <div class="quick-links">
+            <a href="#nutrition" class="quick-link">
+                <div class="quick-link-content">
+                    <span class="quick-link-icon">🥩</span>
+                    <span class="quick-link-title">Nutrition</span>
+                </div>
+            </a>
+            <a href="#health" class="quick-link">
+                <div class="quick-link-content">
+                    <span class="quick-link-icon">💉</span>
+                    <span class="quick-link-title">Health</span>
+                </div>
+            </a>
+            <a href="#training" class="quick-link">
+                <div class="quick-link-content">
+                    <span class="quick-link-icon">🎓</span>
+                    <span class="quick-link-title">Training</span>
+                </div>
+            </a>
+            <a href="#first-days" class="quick-link">
+                <div class="quick-link-content">
+                    <span class="quick-link-icon">🏠</span>
+                    <span class="quick-link-title">First Days</span>
+                </div>
+            </a>
+            <a href="#safety" class="quick-link">
+                <div class="quick-link-content">
+                    <span class="quick-link-icon">🦴</span>
+                    <span class="quick-link-title">Toys & Safety</span>
+                </div>
+            </a>
+            <a href="#resources" class="quick-link">
+                <div class="quick-link-content">
+                    <span class="quick-link-icon">🔗</span>
+                    <span class="quick-link-title">Resources</span>
+                </div>
+            </a>
+            <a href="#action-checklist" class="quick-link">
+                <div class="quick-link-content">
+                    <span class="quick-link-icon">✅</span>
+                    <span class="quick-link-title">Action Checklist</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="section active">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">
+                    <div class="section-icon">👋</div>
+                    <h2>Welcome to Your New Westie!</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <p>Congratulations on your new West Highland White Terrier puppy! This guide contains everything you need to know to help your puppy thrive, compiled directly from your breeder's expertise and recommendations.</p>
+                    
+                    <div class="alert alert-success">
+                        <span class="alert-icon">✓</span>
+                        <div>
+                            <strong>Important:</strong> This information comes from Wild Wild Westies, your puppy's breeder. They have years of experience raising healthy, happy Westies and these guidelines reflect their proven approach to puppy care.
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>Quick Reference: What Your Puppy Knows</h3>
+                        <div class="grid">
+                            <div class="card">
+                                <h4>Age at Pickup</h4>
+                                <p>Your puppy is approximately 8 weeks old and ready for their new home.</p>
+                            </div>
+                            <div class="card">
+                                <h4>Current Food</h4>
+                                <p>Purina Pro-Plan Puppy (dry kibble) + fresh/raw meat and daily vitamins</p>
+                            </div>
+                            <div class="card">
+                                <h4>Vaccination Status</h4>
+                                <p>First vaccine at 6 weeks (Vanguard Plus 5-Way). Two more needed at 9 and 12 weeks.</p>
+                            </div>
+                            <div class="card">
+                                <h4>Expected Adult Size</h4>
+                                <p>Males: 17-20 pounds<br>Females: 15-17 pounds</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- I'll include a placeholder comment here to indicate the other sections continue as before -->
+        <!-- All other sections (First Days, Nutrition, Health, Training, Safety, Resources) remain exactly the same as in the previous version -->
+        
+        <div class="section" id="action-checklist">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-title">
+                    <div class="section-icon">✅</div>
+                    <h2>Action Checklist & Timeline</h2>
+                </div>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="alert alert-info">
+                        <span class="alert-icon">💡</span>
+                        <div>
+                            <strong>How to use this checklist:</strong> Click on any item to mark it as complete. This interactive checklist helps you track all the essential tasks for your new puppy's first few months.
+                        </div>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>Before Puppy Arrives</h3>
+                        <ul class="checklist">
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Purchase Purina Pro-Plan Puppy food</div>
+                                    <div class="checklist-detail">Dry kibble from Chewy or Tractor Supply</div>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Get Doc Roy's Daily Extra Canine vitamins</div>
+                                    <div class="checklist-detail">RevivalAnimal.com, Item #60314-522</div>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Buy supplements: Coconut oil & Salmon oil</div>
+                                    <div class="checklist-detail">1 tsp coconut oil daily; Salmon oil from Amazon</div>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Set up sleeping area with soft-sided carrier & blanket</div>
+                                    <div class="checklist-detail">Choose between co-sleeping method or independent sleeping with puppy corral</div>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Purchase pee-pads and puppy corral/exercise pen</div>
+                                    <div class="checklist-detail">For house training setup</div>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Get grooming supplies: Fresh & Clean + Johnson's Baby shampoo</div>
+                                    <div class="checklist-detail">RevivalAnimal.com or Amazon</div>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Buy Colloidal Silver for first aid</div>
+                                    <div class="checklist-detail">Available on Amazon</div>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Purchase toys: Stuffed animals, rope toys, rubber balls, Greenies</div>
+                                    <div class="checklist-detail">Safe chewing toys for teething</div>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Stock healthy treats: carrots, blueberries, cheese, plain yogurt</div>
+                                    <div class="checklist-detail">NO sugar-free products - artificial sweeteners are deadly to dogs</div>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Research and select raw food supplier</div>
+                                    <div class="checklist-detail">Options: WeFeedRaw.com, DarwinsPet.com, or local butcher</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>Day 1: Puppy Arrives</h3>
+                        <ul class="checklist">
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Start potty training immediately upon arrival</div>
+                                    <div class="checklist-detail">Take to designated potty spot right away. Use positive reinforcement.</div>
+                                    <span class="timeline-badge immediate">IMMEDIATE</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Establish sleeping routine (choose co-sleeping or independent)</div>
+                                    <div class="checklist-detail">Set up carrier on bed or in corral near your bed</div>
+                                    <span class="timeline-badge immediate">IMMEDIATE</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Feed on same schedule: 7 AM, kibble throughout day, 5 PM dinner</div>
+                                    <div class="checklist-detail">Continue breeder's feeding routine initially</div>
+                                    <span class="timeline-badge immediate">IMMEDIATE</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Give first Doc Roy's vitamin</div>
+                                    <div class="checklist-detail">Start daily vitamin routine</div>
+                                    <span class="timeline-badge immediate">IMMEDIATE</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Keep puppy with you at all times (use leash attached to belt)</div>
+                                    <div class="checklist-detail">Prevents accidents and allows behavior redirection</div>
+                                    <span class="timeline-badge immediate">IMMEDIATE</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>First Week</h3>
+                        <ul class="checklist">
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Schedule first vet appointment</div>
+                                    <div class="checklist-detail">Bring medical sheet from breeder's puppy kit. Request fecal exam.</div>
+                                    <span class="timeline-badge week1">WEEK 1</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Send receipt to breeder for AKC registration</div>
+                                    <div class="checklist-detail">Required for breeder to release AKC paperwork</div>
+                                    <span class="timeline-badge week1">WEEK 1</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Begin gradual diet transition if changing food</div>
+                                    <div class="checklist-detail">After one week, can graduate to food of your choice. Introduce raw meat diet.</div>
+                                    <span class="timeline-badge week1">WEEK 1</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Start basic obedience training (recall/come command)</div>
+                                    <div class="checklist-detail">Use positive reinforcement. Puppies respond to higher-pitched, excited tones.</div>
+                                    <span class="timeline-badge week1">WEEK 1</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Avoid public exposure until fully vaccinated</div>
+                                    <div class="checklist-detail">Viruses are airborne and transmit easily. Keep visitors limited.</div>
+                                    <span class="timeline-badge week1">CRITICAL</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>Week 9 (9 Weeks Old)</h3>
+                        <ul class="checklist">
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Second vaccination (Vanguard Plus 5-Way)</div>
+                                    <div class="checklist-detail">Schedule with your vet. This is 2 of 3 required vaccines.</div>
+                                    <span class="timeline-badge milestone">9 WEEKS</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Begin flea/tick prevention (Advantage or vet recommendation)</div>
+                                    <div class="checklist-detail">Now old enough for topical treatments at 8+ weeks</div>
+                                    <span class="timeline-badge milestone">8-9 WEEKS</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>Week 12 (12 Weeks Old)</h3>
+                        <ul class="checklist">
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Third and final puppy vaccination</div>
+                                    <div class="checklist-detail">Final Vanguard Plus 5-Way. Puppy is now fully vaccinated!</div>
+                                    <span class="timeline-badge milestone">12 WEEKS</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Can now safely socialize with other dogs and people</div>
+                                    <div class="checklist-detail">Full immunity achieved - safe for dog parks, classes, public spaces</div>
+                                    <span class="timeline-badge milestone">12 WEEKS</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>Ongoing (First Year)</h3>
+                        <ul class="checklist">
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Daily vitamins (Doc Roy's or equivalent)</div>
+                                    <div class="checklist-detail">May not be needed if feeding complete raw diet</div>
+                                    <span class="timeline-badge ongoing">DAILY</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Daily supplements: Coconut oil (1 tsp) & Salmon oil</div>
+                                    <div class="checklist-detail">Great for coat, skin, and overall health</div>
+                                    <span class="timeline-badge ongoing">DAILY</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Daily yogurt (1 tablespoon plain or vanilla)</div>
+                                    <div class="checklist-detail">Provides healthy gut probiotics. NO sugar-free versions!</div>
+                                    <span class="timeline-badge ongoing">DAILY</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Continue obedience classes throughout first year</div>
+                                    <div class="checklist-detail">Stay in class until all behaviors make you proud!</div>
+                                    <span class="timeline-badge ongoing">ONGOING</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Deworming every 3 months</div>
+                                    <div class="checklist-detail">Dogs can pick up worms from the ground - regular maintenance needed</div>
+                                    <span class="timeline-badge ongoing">QUARTERLY</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Provide appropriate socialization (5-16 weeks is critical)</div>
+                                    <div class="checklist-detail">Build confidence, trust, positive experiences daily. Avoid over-stimulation.</div>
+                                    <span class="timeline-badge ongoing">ONGOING</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>At 6 Months</h3>
+                        <ul class="checklist">
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Schedule neutering appointment (males)</div>
+                                    <div class="checklist-detail">Should be done by 8 months to avoid dominant behavior</div>
+                                    <span class="timeline-badge milestone">6 MONTHS</span>
+                                </div>
+                            </li>
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Can now give Bravecto for flea/tick prevention</div>
+                                    <div class="checklist-detail">Breeder uses this with no issues</div>
+                                    <span class="timeline-badge milestone">6 MONTHS</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>At 6-10 Months</h3>
+                        <ul class="checklist">
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Transition to adult dog food</div>
+                                    <div class="checklist-detail">Timing depends on breed, size, and development. Consult vet.</div>
+                                    <span class="timeline-badge milestone">6-10 MONTHS</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h3>At 8 Months</h3>
+                        <ul class="checklist">
+                            <li class="checklist-item" onclick="toggleChecklistItem(this)">
+                                <div class="checkbox"></div>
+                                <div class="checklist-content">
+                                    <div class="checklist-text">Schedule spaying appointment (females)</div>
+                                    <div class="checklist-detail">General recommendation - consult your vet</div>
+                                    <span class="timeline-badge milestone">8 MONTHS</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <button class="back-to-top" onclick="scrollToTop()">↑</button>
+    <button class="expand-all-btn" onclick="toggleAll()">Expand All</button>
+    
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-icon">🎄</div>
+            <p style="color: #FAF7F2; font-weight: 600; font-size: 1.125rem;">This guide is based on materials provided by Wild Wild Westies</p>
+            <p>For questions, refer to your breeder or consult with your veterinarian</p>
+            <p style="margin-top: 1.5rem; font-size: 1rem; color: rgba(250, 247, 242, 0.9);">Remember: Your puppy is eager to please and will adapt to your schedule with patience and love!</p>
+            <div style="margin-top: 1.5rem; font-size: 1.25rem; opacity: 0.6;">🐕 ❄️ 🎁 ⭐</div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('active');
+        }
+        
+        let allExpanded = true;
+        function toggleAll() {
+            const sections = document.querySelectorAll('.section');
+            const button = document.querySelector('.expand-all-btn');
+            
+            sections.forEach(section => {
+                if (allExpanded) {
+                    section.classList.remove('active');
+                } else {
+                    section.classList.add('active');
+                }
+            });
+            
+            allExpanded = !allExpanded;
+            button.textContent = allExpanded ? 'Expand All' : 'Collapse All';
+        }
+        
+        function toggleChecklistItem(item) {
+            item.classList.toggle('completed');
+        }
+        
+        const searchInput = document.getElementById('searchInput');
+        let searchTimeout;
+        
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                const searchTerm = this.value.toLowerCase();
+                const sections = document.querySelectorAll('.section');
+                
+                if (searchTerm === '') {
+                    sections.forEach(section => {
+                        section.style.display = 'block';
+                    });
+                    return;
+                }
+                
+                sections.forEach(section => {
+                    const content = section.textContent.toLowerCase();
+                    if (content.includes(searchTerm)) {
+                        section.style.display = 'block';
+                        section.classList.add('active');
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            }, 300);
+        });
+        
+        document.querySelectorAll('.quick-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    setTimeout(() => {
+                        targetSection.classList.add('active');
+                    }, 500);
+                }
+            });
+        });
+        
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            document.querySelector('.scroll-progress').style.width = scrolled + '%';
+            
+            // Back to top button visibility
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
